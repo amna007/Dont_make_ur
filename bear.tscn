@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3 uid="uid://bgqnt84pepesu"]
+
+[ext_resource type="Texture2D" uid="uid://df71sjvadeyau" path="res://evil stuff/WhatsApp_Image_2025-09-27_at_3.52.10_PM-removebg-preview.png" id="1_wvk3l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ceia"]
+atlas = ExtResource("1_wvk3l")
+region = Rect2(0, 0, 244, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_balfo"]
+atlas = ExtResource("1_wvk3l")
+region = Rect2(0, 256, 244, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hq7sg"]
+atlas = ExtResource("1_wvk3l")
+region = Rect2(244, 256, 244, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_py70x"]
+atlas = ExtResource("1_wvk3l")
+region = Rect2(244, 0, 244, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6uh6h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ceia")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_balfo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hq7sg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_py70x")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q5r7r"]
+size = Vector2(77.25, 118.5)
+
+[node name="bear" type="CharacterBody2D"]
+position = Vector2(13, -1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(5, -114)
+sprite_frames = SubResource("SpriteFrames_6uh6h")
+autoplay = "default"
+frame_progress = 0.9354074
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(10, -110)
+shape = SubResource("RectangleShape2D_q5r7r")

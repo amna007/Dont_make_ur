@@ -1,0 +1,43 @@
+[gd_scene load_steps=4 format=3 uid="uid://dk8ogkrtuc2wy"]
+
+[ext_resource type="Texture2D" uid="uid://7kw6ni2modkl" path="res://evil stuff/HONEY1.png" id="1_kpgho"]
+
+[sub_resource type="GDScript" id="GDScript_kpgho"]
+resource_name = "finish danger"
+script/source = "extends Area2D
+
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	pass
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if	(body.name == \"CharacterBody2D\"):
+			print(\"dec\")
+			body.queue_free()
+			get_tree().reload_current_scene()
+
+		
+		
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wx3gw"]
+size = Vector2(215, 209.5)
+
+[node name="finishdanger" type="Area2D"]
+script = SubResource("GDScript_kpgho")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(667.00006, -738)
+scale = Vector2(0.28243747, 0.27094978)
+texture = ExtResource("1_kpgho")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(670, -732.25)
+shape = SubResource("RectangleShape2D_wx3gw")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://ftcekeubxsdj"]
+
+[ext_resource type="Texture2D" uid="uid://clnwdoalo5dwv" path="res://WhatsApp_Image_2025-09-28_at_1.55.29_PM-removebg-preview.png" id="1_6gud7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqaxs"]
+atlas = ExtResource("1_6gud7")
+region = Rect2(0, 0, 420, 253)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bv2oh"]
+atlas = ExtResource("1_6gud7")
+region = Rect2(420, 0, 420, 253)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3esyl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gqaxs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bv2oh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cyv05"]
+size = Vector2(274, 161)
+
+[node name="AnimatableBody2D1" type="AnimatableBody2D"]
+position = Vector2(53, 21)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(410, 53)
+sprite_frames = SubResource("SpriteFrames_3esyl")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(452, 35.5)
+shape = SubResource("RectangleShape2D_cyv05")

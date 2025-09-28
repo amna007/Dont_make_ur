@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://bf0xoniwab7t2"]
+
+[ext_resource type="Texture2D" uid="uid://brrrgi17etioc" path="res://cloud.png" id="1_s2ghs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v7f7r"]
+size = Vector2(239.5, 37)
+
+[node name="cloud1" type="AnimatableBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(586.2724, 269.9925)
+scale = Vector2(0.42624673, 0.4717452)
+texture = ExtResource("1_s2ghs")
+region_enabled = true
+region_rect = Rect2(0, 254, 726, 318)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(588.25, 287.5)
+shape = SubResource("RectangleShape2D_v7f7r")

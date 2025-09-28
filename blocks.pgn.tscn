@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://cb6t4ikosigi4"]
+
+[ext_resource type="Texture2D" uid="uid://ccru3gxxh0mkf" path="res://Tileset/treesflowers.png" id="1_yfv84"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tv2nr"]
+size = Vector2(228, 51.5)
+
+[node name="AnimatableBody2D" type="AnimatableBody2D"]
+position = Vector2(520, 176)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-16.99995, -57.249996)
+scale = Vector2(0.7142858, 0.5836364)
+texture = ExtResource("1_yfv84")
+region_enabled = true
+region_rect = Rect2(0, 0, 406, 275)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-4, -17.75)
+shape = SubResource("RectangleShape2D_tv2nr")
+one_way_collision = true

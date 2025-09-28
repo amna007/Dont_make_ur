@@ -1,0 +1,94 @@
+[gd_scene load_steps=10 format=3 uid="uid://bk6hu2lsku4ph"]
+
+[ext_resource type="Texture2D" uid="uid://df71sjvadeyau" path="res://evil stuff/WhatsApp_Image_2025-09-27_at_3.52.10_PM-removebg-preview.png" id="1_lpuhe"]
+
+[sub_resource type="GDScript" id="GDScript_lpuhe"]
+script/source = "extends RigidBody2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	pass
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if	(body.name == \"CharacterBody2D\"):
+			print(\"dec\")
+			body.queue_free()
+			get_tree().reload_current_scene()
+		
+
+
+
+	
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7b4qk"]
+atlas = ExtResource("1_lpuhe")
+region = Rect2(0, 0, 244, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6w30"]
+atlas = ExtResource("1_lpuhe")
+region = Rect2(0, 256, 244, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsfuq"]
+atlas = ExtResource("1_lpuhe")
+region = Rect2(244, 0, 244, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6q0pf"]
+atlas = ExtResource("1_lpuhe")
+region = Rect2(244, 256, 244, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0e3yr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7b4qk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6w30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fsfuq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6q0pf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_27m0i"]
+size = Vector2(142, 157)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7b4qk"]
+size = Vector2(137, 154)
+
+[node name="enemyy" type="RigidBody2D"]
+script = SubResource("GDScript_lpuhe")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1790, 473)
+scale = Vector2(0.8032787, 0.83203125)
+sprite_frames = SubResource("SpriteFrames_0e3yr")
+autoplay = "default"
+frame_progress = 0.3090437
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1789, 473)
+shape = SubResource("RectangleShape2D_27m0i")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1792, 470)
+shape = SubResource("RectangleShape2D_7b4qk")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
